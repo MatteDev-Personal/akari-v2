@@ -1,0 +1,18 @@
+{
+  "spring": {
+    "label": "Spring Framework",
+    "url": "https://spring.io/docs"
+  },
+  "jpa": {
+    "label": "Spring Data JPA",
+    "url": "https://spring.io/projects/spring-data-jpa"
+  },
+  "docker": {
+    "label": "Docker Docs",
+    "url": "https://docs.docker.com"
+  },
+  "git": {
+    "label": "Git Reference",
+    "url": "https://git-scm.com/docs"
+  }
+}

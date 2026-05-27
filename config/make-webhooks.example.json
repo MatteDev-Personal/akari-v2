@@ -1,0 +1,6 @@
+{
+  "task_add":    "https://hook.eu1.make.com/...",
+  "task_done":   "https://hook.eu1.make.com/...",
+  "task_delete": "https://hook.eu1.make.com/...",
+  "post":        "https://hook.eu1.make.com/..."
+}

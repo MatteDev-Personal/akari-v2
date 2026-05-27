@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  akari:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./config:/app/config  # Modifica users.json, docs.json ecc. senza rebuild
