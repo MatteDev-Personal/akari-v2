@@ -3,3 +3,4 @@ node_modules/
 config/make-webhooks.json
 config/cookies.txt
 .claude/
+config/lavalink/application.yml

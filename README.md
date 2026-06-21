@@ -45,7 +45,7 @@ docker-compose logs -f
 | `GUILD_ID` | ID del server Discord |
 | `SOTTOPAGATO_ROLE_ID` | ID del ruolo autorizzato |
 | `OPENROUTER_API_KEY` | Chiave API OpenRouter |
-| `OPENROUTER_MODEL` | Modello LLM da usare (default: gemini-2.5-flash-lite) |
+| `OPENROUTER_MODEL` | Modello LLM da usare (default: `mistralai/mistral-7b-instruct`) |
 
 ## Comandi
 

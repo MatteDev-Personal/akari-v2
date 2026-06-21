@@ -1,9 +1,53 @@
-version: '3.8'
 services:
+  lavalink:
+    build: ./lavalink
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Rome
+      - _JAVA_OPTIONS=-Xmx512m
+    volumes:
+      - ./config/lavalink/application.yml:/opt/Lavalink/application.yml:ro
+      - lavalink_plugins:/opt/Lavalink/plugins
+    ports:
+      - "127.0.0.1:2333:2333"
+    networks:
+      - akari_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --header='Authorization: youshallnotpass' http://localhost:2333/version || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
   akari:
     build: .
     restart: unless-stopped
-    network_mode: host
+    init: true
+    depends_on:
+      lavalink:
+        condition: service_healthy
     env_file: .env
+    environment:
+      - TZ=Europe/Rome
+      - LAVALINK_HOST=lavalink
+      - LAVALINK_PASSWORD=youshallnotpass
     volumes:
-      - ./config:/app/config  # Modifica users.json, docs.json ecc. senza rebuild
+      - ./config:/app/config
+    networks:
+      - akari_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  akari_net:
+
+volumes:
+  lavalink_plugins:

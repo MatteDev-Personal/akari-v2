@@ -1,0 +1,39 @@
+server:
+  port: 2333
+  address: 0.0.0.0
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.1"
+      repository: "https://maven.lavalink.dev/releases"
+  server:
+    password: "CHANGE_ME"
+    sources:
+      youtube: false
+      soundcloud: true
+      twitch: true
+      bandcamp: true
+      local: false
+      http: true
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    clients:
+      - TV
+      - ANDROID_MUSIC
+      - MWEB
+    oauth:
+      enabled: true
+      refreshToken: "CHANGE_ME"
+      skipInitialization: true
+
+logging:
+  level:
+    root: INFO
+    lavalink: INFO

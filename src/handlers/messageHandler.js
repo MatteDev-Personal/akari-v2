@@ -79,6 +79,11 @@ function makeFakeInteraction(message, overrides = {}) {
  */
 async function handleMessage(message, client) {
   if (!shouldRespond(message, client.user.id)) return;
+  if (!message.guild) {
+    return message.reply({
+      embeds: [embed.info('Solo nei server', 'Akari funziona solo all\'interno del server, non in DM.')],
+    }).catch(() => {});
+  }
 
   const text = cleanMessage(message, client.user.id);
   if (!text) {

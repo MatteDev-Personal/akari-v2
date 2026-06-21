@@ -29,9 +29,14 @@ const client = new Client({
 });
 
 const commands = loadCommands();
-musicService.init(client);
 
-client.once('ready', () => {
+try {
+  musicService.init(client);
+} catch (err) {
+  console.error('[boot] Inizializzazione musicService fallita — i comandi /music non funzioneranno:', err.message);
+}
+
+client.once('clientReady', () => {
   console.log(`[Akari] Online come ${client.user.tag} 🌸`);
 });
 
@@ -40,5 +45,14 @@ client.on('messageCreate', message => handleMessage(message, client));
 
 client.on('error', err => console.error('[discord.js] Errore client:', err));
 process.on('unhandledRejection', err => console.error('[process] Unhandled rejection:', err));
+
+// Graceful shutdown per SIGTERM (Docker stop) e SIGINT (Ctrl+C)
+function shutdown(signal) {
+  console.log(`[boot] Ricevuto ${signal}, chiusura in corso...`);
+  client.destroy();
+  process.exit(0);
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 client.login(process.env.DISCORD_TOKEN);
